@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int n, m;
+    if (scanf("%d %d", &n, &m) != 2) return 0;
+    long long *diff = (long long *)calloc(n + 2, sizeof(long long));
+    int a, b;
+    long long k;
+    for (int i = 0; i < m; i++) {
+        scanf("%d %d %lld", &a, &b, &k);
+        diff[a] += k;
+        if (b + 1 <= n) diff[b + 1] -= k;
+    }
+    long long max = 0, cur = 0;
+    for (int i = 1; i <= n; i++) {
+        cur += diff[i];
+        if (cur > max) max = cur;
+    }
+    printf("%lld\n", max);
+    free(diff);
+    return 0;
+}
